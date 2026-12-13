@@ -634,7 +634,7 @@ async function createGuestLink() {
     window.crypto.getRandomValues(bytes);
     const token = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
     const expiresAt = Date.now() + 60 * 60 * 1000;
-    await firebase.firestore().collection('guestLinks').doc(token).create({
+    await firebase.firestore().collection('guestLinks').doc(token).set({
       stageId,
       expiresAt: firebase.firestore.Timestamp.fromMillis(expiresAt),
       createdAt: firebase.firestore.FieldValue.serverTimestamp(),
