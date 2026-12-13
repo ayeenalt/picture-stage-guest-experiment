@@ -8,6 +8,7 @@ const teacherLockButton = $('#teacher-lock');
 const teacherClearButton = $('#teacher-clear');
 const teacherModeButton = $('#teacher-mode');
 const shapeStudio = Boolean(window.SHAPE_STUDIO);
+const firebaseConfig = window.FIREBASE_CONFIG || {};
 
 const defaultCategories = [
   { id: 'places', label: 'Places', icon: '🏫', color: '#3786e8' },
@@ -23,7 +24,6 @@ const catalog = window.CARD_CATALOG || [];
 const stageId = window.STAGE_ID || firebaseConfig.experimentalStageId || 'guest-experiment';
 const stageLockId = stageId === 'main' ? 'stage' : stageId;
 const stageItems = new Map();
-const firebaseConfig = window.FIREBASE_CONFIG || {};
 const firebaseConfigured = ['apiKey', 'authDomain', 'projectId', 'appId']
   .every((key) => typeof firebaseConfig[key] === 'string' && firebaseConfig[key].trim());
 const previewAuthorId = getOrCreateLocalId();
